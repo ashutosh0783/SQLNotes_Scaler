@@ -107,7 +107,8 @@ Let's talk about how the `LIKE` operator works. The `LIKE` operator works with t
 4. LIKE '_at' will match "cat", "bat", "hat", etc. but not "wildcat" or "domesticcat".
 5. LIKE 'c_t' will match "cat", "cot", "cut", etc. but not "chat" or "domesticcat".
 6. LIKE 'c%t' will match "cat", "chart", "connect", "cult", etc. but not "wildcat", "domesticcat", "caterpillar", "category".
-
+#find out the rows have first word have 3 character of length only and then any description
+   select title from  sakila.film where title like "___ %"; 
 
 ### COUNT
 
@@ -204,7 +205,9 @@ SELECT * FROM film ORDER BY title LIMIT 10;
 ```
 
 The above query will return 10 rows from the `film` table in ascending order of the `title` column.
-
+select * from sakila.film limit 50 offset 50;
+#x wull be the page number
+#select * from sakila.film limit 50 offset (x -1) * 50;
 
 ### ORDER BY Clause
 
