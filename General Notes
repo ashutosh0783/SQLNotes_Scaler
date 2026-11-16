@@ -1,0 +1,5 @@
+While sorting using multiple columns we need to use ASC or DESC with each columns
+SELECT * FROM MEDALS ORDER BY gold_medals DESC , silver_medals DESC , bronze_medals DESC
+
+Distinct Working
+with one column return disctinct values of that column and for multi columns returns distinct pairs of both columns
