@@ -347,6 +347,29 @@ SELECT first_name, last_name
 FROM actor) AS some_alias
 
 
+-------------------------------------Practice Questions
+Problem Statement:
+
+Write a query to get the list of city names starting with vowels (i.e., a, e, i, o, or u) from station table.
+The result should not contain duplicate values.
+
+Return the result table ordered by city in ascending order.
+SELECT distinct(city) FROM station
+WHERE city LIKE 'a%' 
+OR city LIKE 'e%' 
+OR city LIKE 'i%' 
+OR city LIKE 'o%' 
+OR city LIKE 'u%'
+ORDER BY city;
+
+Approach 2:
+
+SELECT DISTINCT(city)
+FROM station
+WHERE SUBSTR(city, 1, 1) IN ('A', 'E' , 'I', 'O', 'U')
+ORDER BY city;
+
+
 ORDER BY first_name, last_name
 LIMIT 10
 ```
