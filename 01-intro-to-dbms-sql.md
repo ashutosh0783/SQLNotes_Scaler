@@ -209,7 +209,19 @@ Correct, let's say we have students and batches tables as follows:
 | 4          | Jenny      | Smith     | 3        |
 | 5          | Jack       | Johnson   | 2        |
 
-Now let's say we delete the row with batch_id 2 from batches table. What will happen? Yes, the students Jim and Jack will be orphaned. They will be in the students table but there will be no batch with id 2. This is called orphaning. This is one of the problems with foreign keys. Another problem is that if we update the batch_id of a batch in batches table, it will not be updated in students table. Eg: If we update the batch_id of Batch A from 1 to 4, the students John and Jane will still have batch_id as 1. This is called inconsistency.
+Now let's say we delete the row with batch_id 2 from batches table. What will happen? Yes, the students Jim and Jack will be orphaned. They will be in the students table but there will be no batch with id 2. This is called orphaning. This is one of the problems with foreign keys. Another problem is that if we update the batch_id of a batch in batches table, it 
+will not be updated in students table. Eg: If we update the batch_id of Batch A from 1 to 4, the students John and Jane will still have batch_id as 1. This is called inconsistency.
 
 To fix for these, MySQL allows you to set ON DELETE constraints so that cascading deletes happen when such a delete happens. Implementation details will be discussed in the next set of classes.  
 
+
+####My Notes####
+select a.actor_id, a.first_name, count(fa.film_id) as No_Of_Film from  actor a 
+LEFT OUTER JOIN film_actor fa
+
+
+on a.actor_id = fa.actor_id AND a.first_name != 'BELA'
+##where a.first_name != 'BELA'
+group by a.actor_id 
+having No_Of_Film > 25
+order by first_name limit 10 offset 10;
