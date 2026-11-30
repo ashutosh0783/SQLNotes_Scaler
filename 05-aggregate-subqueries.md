@@ -181,3 +181,8 @@ FROM employees AS e
 ```
 
 Hope this helps build intuition about group by, having and sub-queries. 
+
+############################Avaerage Salary Department wise example########################
+select * from employees e 
+join (select department, avg(salary) dept_avg_salary from employees group by department) as temp_dept 
+on e.department = temp_dept.department and e.salary > temp_dept.dept_avg_salary;
