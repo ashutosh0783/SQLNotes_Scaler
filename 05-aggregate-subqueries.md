@@ -183,6 +183,32 @@ FROM employees AS e
 Hope this helps build intuition about group by, having and sub-queries. 
 
 ############################Avaerage Salary Department wise example########################
+
 select * from employees e 
 join (select department, avg(salary) dept_avg_salary from employees group by department) as temp_dept 
 on e.department = temp_dept.department and e.salary > temp_dept.dept_avg_salary;
+
+####################
+
+-- CREATE TABLE scalar_users (
+--     id INT PRIMARY KEY,
+--     email VARCHAR(100),
+--     name VARCHAR(50),
+--     batch_id INT,
+--     psp INT
+-- );
+
+-- INSERT INTO scalar_users (id, email, name, batch_id, psp) VALUES
+-- (1, '1@gmail.com', 'Bob', 1, 75),
+-- (2, '2@gmail.com', 'Alice', 2, 40),
+-- (3, '3@gmail.com', 'Charlie', 1, 90),
+-- (4, '4@gmail.com', 'David', 1, 20),
+-- (5, '5@gmail.com', 'Eva', 2, 65),
+-- (6, '6@gmail.com', 'Frank', 2, 85),
+-- (7, '7@gmail.com', 'Grace', 1, 30),
+-- (8, '8@gmail.com', 'Hannah', 2, 50),
+-- (9, '9@gmail.com', 'Ivan', 1, 95),
+-- (10, '10@gmail.com', 'Jack', 2, 70);
+
+
+select * from  scalar_users au where psp > (select max(PSP) from  scalar_users where batch_id = 2) and au.batch_id = 1;
