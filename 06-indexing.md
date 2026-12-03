@@ -184,3 +184,20 @@ In a composite index, **the order of columns is critical**. If you reverse the o
 
 * The index organizes data primarily by `length`, with `release_year` acting as the secondary sorting layer inside each length group.
 * Searching solely by `release_year` becomes ineffective because `2006` movies are scattered across every single `length` bucket (60 minutes, 90 minutes, 120 minutes, etc.), forcing the database to scan across the entire index rather than jumping to a single year.
+
+* **Database Indexing & SQL `LIKE` Query Performance**
+
+* **Core Concept:** Standard database indexes (such as B-Trees) sort values sequentially—placing smaller values on the left and larger values on the right. Because the data is ordered, the database engine knows which branch of the tree to traverse, allowing it to locate records efficiently with **$O(\log n)$** time complexity.
+* **Prefix Queries (`LIKE 'Ajay%'`):**
+* **Index Usage:** **Yes** (Index Seek / Range Scan).
+* **Why it works:** Since the starting characters are fixed, the database knows the exact starting point in the sorted index tree and can traverse directly to the matching branch.
+* **Time Complexity:** **$O(\log n)$**
+
+
+* **Wildcard / Substring Queries (`LIKE '%Ajay%'`):**
+* **Index Usage:** **No** (Full Table / Full Index Scan).
+* **Why it fails:** Placing a leading wildcard (`%`) means the starting characters are unknown. The database cannot determine whether to search the left or right branches of the sorted tree, forcing it to evaluate every single entry sequentially.
+* **Time Complexity:** **$O(n)$**
+
+
+* **Key Takeaway:** Standard B-Tree indexes optimize prefix searches (`'text%'`), whereas leading-wildcard searches (`'%text%'`) degrade performance to linear time. For fast substring matching, specialized structures like Full-Text Search indexes or trigram (`pg_trgm`) indexes are required.
