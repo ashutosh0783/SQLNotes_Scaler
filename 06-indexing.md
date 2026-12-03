@@ -201,3 +201,16 @@ In a composite index, **the order of columns is critical**. If you reverse the o
 
 
 * **Key Takeaway:** Standard B-Tree indexes optimize prefix searches (`'text%'`), whereas leading-wildcard searches (`'%text%'`) degrade performance to linear time. For fast substring matching, specialized structures like Full-Text Search indexes or trigram (`pg_trgm`) indexes are required.
+
+
+
+**SQL Query Optimization: Key Interview Checklist**
+
+When asked how to optimize a slow SQL query in an interview, focus on these three core steps:
+
+1. **Convert Subqueries into Joins:**
+Check if the query relies on nested or correlated subqueries. Whenever possible, rewrite them as `JOIN` operations so the query optimizer can choose the most efficient execution plan rather than executing inner queries repeatedly.
+2. **Rewrite Queries to Leverage Existing Indexes:**
+Ensure the query is structured to use already available indexes (keeping predicates SARGable). Avoid wrapping indexed columns in functions (e.g., `UPPER(name)`), using leading wildcards (`LIKE '%text'`), or causing implicit type conversions that force the database to fall back on a full table scan.
+3. **Create Missing Indexes Strategically:**
+If the query still performs full scans and schema changes are permitted, add targeted single-column or composite indexes on columns frequently used in `WHERE`, `JOIN`, `ORDER BY`, and `GROUP BY` clauses—while balancing read gains against write overhead.
