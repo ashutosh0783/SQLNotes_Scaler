@@ -166,3 +166,21 @@ WHERE title = 'Shawshank Redemption';
 
 If you look at the log of this query, "Index lookup on film using idx_film_title_release" is printed. If we remove the index and run the above query again, we can see that the time in executing the query is different. In case where indexing is not used, it takes more time to execute and more rows are searched to find the title.
 
+###############################################My Notes#################################################33333
+
+A database index can span multiple columns (a **composite index**). Consider a `film` table with columns for `release_year` and `length`. Because many movies are released in a given year (such as 2006) with varying durations, querying for films released in 2006 with a specific length (e.g., 60 minutes, or between 60 and 120 minutes) behaves differently depending on how the table is indexed:
+
+1. **No Index (Full Table Scan):** The database must iterate through every single row in the table—say, 300,000 (3 lakh) rows—checking both conditions on each row, which is very slow.
+2. **Single-Column Index on `release_year`:** Suppose 50,000 films were released in 2006. The index quickly narrows the search down to those 50,000 rows, but the database must still scan all 50,000 of them individually to check whether `length` is between 60 and 120 minutes.
+3. **Composite Index on `(release_year, length)`:** This is the optimal solution. Conceptually, the database builds a balanced tree (B-tree) sorted primarily by `release_year`, and within each year (such as `2006`), the entries are further organized by `length` (like a secondary subtree pointing directly to the matching table rows).
+* **Querying both columns (`release_year = 2006` and `length = 60`):** The engine jumps directly to the `2006` node and immediately traverses its `length` subtree to locate the 60-minute movies, avoiding unnecessary row scans.
+* **Querying only the leading column (`release_year = 2006`):** The same composite index remains just as effective. The engine locates the `2006` node and retrieves all entries under its subtree regardless of length.
+
+
+
+### Why Column Order Matters
+
+In a composite index, **the order of columns is critical**. If you reverse the order to `(length, release_year)`:
+
+* The index organizes data primarily by `length`, with `release_year` acting as the secondary sorting layer inside each length group.
+* Searching solely by `release_year` becomes ineffective because `2006` movies are scattered across every single `length` bucket (60 minutes, 90 minutes, 120 minutes, etc.), forcing the database to scan across the entire index rather than jumping to a single year.
